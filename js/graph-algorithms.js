@@ -243,8 +243,9 @@ function createResidualGraph(graph) {
   return residualGraph;
 }
 
-// Helper function to calculate the distance of a path
-function calculatePathDistance(path, edges) {
+// Helper function to calculate the distance of a path.
+// missingEdgeDistance is added for a pair of consecutive nodes with no edge between them (default 0: ignored).
+function calculatePathDistance(path, edges, missingEdgeDistance = 0) {
   let totalDistance = 0;
   
   // For each consecutive pair of nodes in the path
@@ -260,6 +261,8 @@ function calculatePathDistance(path, edges) {
     
     if (edge) {
       totalDistance += edge.weight;
+    } else {
+      totalDistance += missingEdgeDistance;
     }
   }
   
