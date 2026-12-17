@@ -245,6 +245,7 @@ function createResidualGraph(graph) {
 
 // Helper function to calculate the distance of a path.
 // missingEdgeDistance is added for a pair of consecutive nodes with no edge between them (default 0: ignored).
+// Returns the total distance of the path as a number.
 function calculatePathDistance(path, edges, missingEdgeDistance = 0) {
   let totalDistance = 0;
   
